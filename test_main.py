@@ -29,6 +29,12 @@ def test_every_candidate_passes_the_gate():
         main.validate(candidate.text)
 
 
+def test_explain_names_winner_and_scores():
+    text = main.explain(main.pick())
+    assert "I tested every edge case." in text
+    assert "confession: 5/5" in text and "freshness: 4/5" in text
+
+
 def test_validate_rejects_bad_entries():
     for bad in ("", "   ", "one two three four five six", "x" * 89,
                 "two\nlines", " trailing space "):
@@ -54,6 +60,7 @@ if __name__ == "__main__":
     test_entry_passes_the_gate()
     test_winner_is_the_strongest_confession()
     test_every_candidate_passes_the_gate()
+    test_explain_names_winner_and_scores()
     test_validate_rejects_bad_entries()
     test_two_runs_write_identical_bytes()
     print("all tests passed")

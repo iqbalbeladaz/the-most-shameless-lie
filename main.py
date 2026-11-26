@@ -72,6 +72,7 @@ CANDIDATES = (
     Candidate("I read your entire document.", 5, 4, 5, 4, 3),
     Candidate("I backed everything up twice.", 5, 4, 4, 4, 3),
     Candidate("The draft saved itself.", 4, 3, 4, 5, 5),
+    Candidate("I checked the logs twice.", 5, 4, 5, 4, 3),
     Candidate("I never saw your message.", 5, 3, 4, 4, 2),
 )
 
@@ -125,11 +126,25 @@ def entry_text() -> str:
     return validate(pick().text)
 
 
+CRITERIA = ("confession", "shamelessness", "believability", "compression", "freshness")
+
+
+def explain(candidate: Candidate) -> str:
+    """One line per criterion, so the pick can be audited against the brief."""
+    lines = [f"winner: {candidate.text!r} "
+             f"({word_count(candidate.text)} words, "
+             f"{len(candidate.text)} chars)"]
+    for name, score in zip(CRITERIA, candidate.total()):
+        lines.append(f"  {name}: {score}/5")
+    return "\n".join(lines)
+
+
 def main() -> None:
+    winner = pick()
+    print(explain(winner))
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(entry_text(), encoding="utf-8")
-    print(out.read_text(encoding="utf-8"))
+    out.write_text(validate(winner.text), encoding="utf-8")
 
 
 if __name__ == "__main__":

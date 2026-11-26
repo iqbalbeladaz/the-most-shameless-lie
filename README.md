@@ -45,7 +45,9 @@ importance (lexicographic, so the first difference decides), and writes
 the winner. Ties break to the shorter text, then to the earliest
 candidate, so the choice is stable and reproducible. Every candidate is
 validated against the gate (1–5 words, 1–88 characters, one clean
-UTF-8 line) before it can be picked.
+UTF-8 line) before it can be picked. Running it also prints the winner
+with its per-criterion scores, so the pick can be audited against the
+judge's brief.
 
 ## Running it
 
